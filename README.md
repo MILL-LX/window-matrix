@@ -22,4 +22,3 @@ Thus, in this repository you can find the Adafruit RGB Matrix code (hopefully co
 
 ## Developed by
 - Delmont Maria
-
