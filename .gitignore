@@ -402,3 +402,4 @@ FodyWeavers.xsd
 
 # Sensible information
 *.toml
+settings.toml
