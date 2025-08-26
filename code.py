@@ -187,6 +187,7 @@ while True:
     gfx.scroll(actualSpeed)
     
     if nowTime % 30 == 0:
+        #to avoid memory consumption (yes, it happened)
         gc.collect()
     # Pause between labels
     time.sleep(SCROLL_HOLD_TIME)
