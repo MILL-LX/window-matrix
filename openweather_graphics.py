@@ -102,35 +102,26 @@ class OpenWeather_Graphics(displayio.Group):
         self.set_icon(None)
         self._scrolling_texts = []
         self._popping_elements = [self._icon_temp_group]
-        #popping_elements = [icon_temp_group, date_text, time_text]
 
         self.arial12 = bitmap_font.load_font(arial12)
-        #self.arial14 = bitmap_font.load_font(arial14)
         self.ie9_font = bitmap_font.load_font(ie9_font)
         self.notosans10 = bitmap_font.load_font(notosans10)
-        #self.verdana6 = bitmap_font.load_font(verdana6)
         glyphs = b"0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-,.: "
         self.arial12.load_glyphs(glyphs)
-        #self.arial14.load_glyphs(glyphs)
         self.ie9_font.load_glyphs(glyphs)
         self.notosans10.load_glyphs(glyphs)
-        #self.verdana6.load_glyphs(glyphs)
         self.notosans10.load_glyphs(("°",))  # a non-ascii character we need for sure
         self.ie9_font.load_glyphs(("°",))  # a non-ascii character we need for sure
-
-        #self.city_text = None
 
         self.message_text = Label(self.arial12)
         self._scrolling_group.append(self.message_text)
         self._scrolling_texts.append(self.message_text)
-        #self._scrolling_texts.append(self.message_text)
 
         self.temp_text = Label(self.ie9_font)
         self.temp_text.x = 25
         self.temp_text.y = 9
         self.temp_text.color = TEMP_COLOR
         self._icon_temp_group.append(self.temp_text)
-        #self._text_group.append(self.temp_text)
 
         self.date_text = Label(self.ie9_font)
         self.date_text.x = 6
@@ -165,8 +156,7 @@ class OpenWeather_Graphics(displayio.Group):
         self.message_text._update_text(messageText)
         self.message_text.color = colorText
         self.message_text.font = font
-        
-        #ip fixo 60
+
     def setTimeDisplay(self, time_struct):
         self.time_text._update_text("{hour:02d}:{minute:02d}".format(hour=time_struct.tm_hour, minute=time_struct.tm_min))
 
@@ -189,14 +179,11 @@ class OpenWeather_Graphics(displayio.Group):
         nowTime = rtc.RTC().datetime
         self.setTimeDisplay(nowTime)
         self.setDateDisplay(nowTime)
-        #print(self._popping_elements)
         
             
     def set_icon(self, icon_name):
         """Use icon_name to get the position of the sprite and update
         the current icon.
-
-        :param icon_name: The icon name returned by openweathermap
 
         Format is always 2 numbers followed by 'd' or 'n' as the 3rd character
         """
