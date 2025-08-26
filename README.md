@@ -15,3 +15,7 @@ Thus, in this repository you can find the Adafruit RGB Matrix code (hopefully co
 
 ## Current bugs
 - While working without being powered by a serial port from a computer, crashes occasionally.
+
+## Important IP Address for troubleshooting
+- http://10.10.10.54/matrix/door_screen.php
+- This is the address where they will get the message to be displayed (ignore the contradicting name). If the problem ever comes from an absence of information, check the server and its configurations. 

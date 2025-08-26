@@ -4,7 +4,7 @@
 
 # Matrix Weather display
 # For Metro M4 Airlift with RGB Matrix shield, 64 x 32 RGB LED Matrix display
-#CÓDIGO 2
+# Modified by Delmont Maria
 """
 This example queries the Open Weather Maps site API to find out the current
 weather for your location... and display it on a screen!
@@ -23,8 +23,8 @@ from digitalio import DigitalInOut, Direction, Pull
 from adafruit_matrixportal.network import Network
 from adafruit_matrixportal.matrix import Matrix
 import openweather_graphics  # pylint: disable=wrong-import-position
-#ip fixo 75
 
+#in order to avoid the constant crash, it updates the state each given seconds
 MIN_UPDATE_INTERVAL = 20
 
 # Get WiFi details, ensure these are setup in settings.toml
@@ -181,6 +181,7 @@ while True:
         actualText = text
         actualFont = font
         actualColor = color
+        #the speed is set on the site, but "actualSpeed" means delay, so it's "inverted" based upon the used scale on the source
         actualSpeed = 0.11 - speed
         gfx.messageToDisplay(actualText, actualColor, actualFont)
     gfx.scroll(actualSpeed)
