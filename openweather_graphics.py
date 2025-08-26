@@ -23,6 +23,7 @@ cwd = ("/" + __file__).rsplit("/", 1)[
     0
 ]  # the current working directory (where this file is)
 
+#Font imports
 arial12 = cwd + "/fonts/Arial-12.bdf"
 arial14 = cwd + "/fonts/Arial-14.bdf"
 notosans10 = cwd + "/fonts/NotoSans-Medium-strip-10px.bdf"
@@ -66,6 +67,7 @@ class OpenWeather_Graphics(displayio.Group):
         splash.append(bg_sprite)
         display.root_group = splash
         
+        #Display groups to be exhibited on the screen
         self.root_group = displayio.Group()
         self.root_group.append(self)
         self._icon_group = displayio.Group()
@@ -81,9 +83,7 @@ class OpenWeather_Graphics(displayio.Group):
         self._popping_group = displayio.Group()
         self.append(self._popping_group)
         self._icon_temp_group = displayio.Group()
-        self._icon_temp_group.append(self._icon_group)
-        #self.append(self._icon_temp_group)
-        
+        self._icon_temp_group.append(self._icon_group)  
 
         # The label index we're currently scrolling
         self._current_label = None
